@@ -1,0 +1,12 @@
+{
+  "name": "hands-on",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "signups": "wrangler d1 execute DB --remote --command \"SELECT id AS number, name, phone, email, dept, level, track, hours, build, before, link, post, device, why, news, created_at FROM members ORDER BY id\"",
+    "test": "node --test"
+  },
+  "devDependencies": { "wrangler": "^4.177.0" }
+}
