@@ -1,23 +1,22 @@
 # Hands On
 
-The website for Hands On, a community of student builders at UNN. It runs on Cloudflare Workers, and sign-ups are saved in a Cloudflare D1 database.
+The website for Hands On, a community of student builders at UNN. It runs on Cloudflare Pages, and sign-ups are saved in a Cloudflare D1 database.
 
 - `public/` is the site: `index.html`, `styles.css`, `site.js`, photos and fonts
-- `src/worker.js` saves sign-ups and gives out builder numbers
+- `src/worker.js` saves sign-ups and gives out builder numbers (`functions/` connects it to Pages)
 
 ## Put it online
 
-1. In the Cloudflare dashboard, open **Workers & Pages**, create an application and import this GitHub repo.
-2. Keep the deploy command as `npx wrangler deploy`. No build command is needed.
-3. Deploy. After that, every push to `main` updates the site.
+The site is on Cloudflare Pages, connected to this repo. Every push to `main` updates it. Settings come from `wrangler.jsonc`, so nothing needs filling in on the build page.
 
-The sign-up table is created by itself the first time it is needed.
+### Turn on sign-ups
 
-### If the database step fails
+1. In the Cloudflare dashboard, open **Storage & Databases**, then **D1**, and create a database called `hands-on`.
+2. Copy its ID and add this to `wrangler.jsonc`, then push:
 
-The token Cloudflare uses for GitHub deploys may not be allowed to create databases. In the dashboard, create a D1 database called `hands-on`, copy its ID, and add it in `wrangler.jsonc`:
+       "d1_databases": [{ "binding": "DB", "database_name": "hands-on", "database_id": "PASTE-ID-HERE" }]
 
-    "d1_databases": [{ "binding": "DB", "database_name": "hands-on", "database_id": "PASTE-ID-HERE" }]
+The sign-up table is created by itself the first time it is needed. Until the database is added, the form says sign-ups are not open yet.
 
 The ID is not a secret. Never commit API tokens: this repo is public.
 

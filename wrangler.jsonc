@@ -1,14 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
+  // Settings for Cloudflare Pages. The site is public/, the sign-up API is functions/.
   "name": "hands-on",
-  "main": "src/worker.js",
-  "compatibility_date": "2026-12-01",
-  "observability": { "enabled": true },
-  // The pages in public/ are served directly. Only /api/* runs the worker.
-  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
-  // No database_id on purpose: Cloudflare creates the database on the first deploy.
-  // If a deploy says it may not create one, see "If the database step fails" in the README.
-  "d1_databases": [{ "binding": "DB", "database_name": "hands-on" }],
-  // Per visitor address. Kept high because a whole campus can share one address.
-  "ratelimits": [{ "name": "SIGNUP_LIMIT", "namespace_id": "3000", "simple": { "limit": 60, "period": 60 } }]
+  "pages_build_output_dir": "./public",
+  "compatibility_date": "2026-12-01"
 }

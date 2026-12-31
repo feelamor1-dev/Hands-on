@@ -53,8 +53,6 @@ export function clean(d) {
 
 async function signup(req, env) {
   if (!req.headers.get('Content-Type')?.startsWith('application/json')) return json({ error: 'Send JSON.' }, 415);
-  const { success } = await env.SIGNUP_LIMIT.limit({ key: req.headers.get('CF-Connecting-IP') || 'unknown' });
-  if (!success) return json({ error: 'Lots of people are signing up right now. Try again in a minute.' }, 429);
   const raw = await req.text();
   if (raw.length > 20000) return json({ error: 'That is too long.' }, 413);
   let data; try { data = JSON.parse(raw); } catch { /* handled below */ }
@@ -83,6 +81,7 @@ export default {
   async fetch(req, env) {
     const { pathname } = new URL(req.url);
     try {
+      if (!env.DB) return json({ error: 'Sign-ups are not open yet. Check back soon.' }, 503);
       if (pathname === '/api/signup' && req.method === 'POST') return await signup(req, env);
       const key = pathname.match(/^\/api\/member\/([^/]+)$/)?.[1];
       if (key && req.method === 'GET') {
@@ -91,8 +90,7 @@ export default {
         const m = await byKey(env.DB, key);
         return m ? json(show(m)) : json({ error: 'Not found' }, 404);
       }
-      if (pathname.startsWith('/api/')) return json({ error: 'Not found' }, 404);
-      return env.ASSETS.fetch(req);
+      return json({ error: 'Not found' }, 404);
     } catch (e) {
       console.error(e);
       return json({ error: 'Something went wrong on our side. Try again.' }, 500);
