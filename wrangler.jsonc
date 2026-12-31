@@ -3,5 +3,6 @@
   // Settings for Cloudflare Pages. The site is public/, the sign-up API is functions/.
   "name": "hands-on",
   "pages_build_output_dir": "./public",
-  "compatibility_date": "2026-12-01"
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [{ "binding": "DB", "database_name": "hands-on", "database_id": "e81f8ab3-00f7-40de-90eb-23516c7e577f" }]
 }

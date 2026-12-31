@@ -9,14 +9,11 @@ The website for Hands On, a community of student builders at UNN. It runs on Clo
 
 The site is on Cloudflare Pages, connected to this repo. Every push to `main` updates it. Settings come from `wrangler.jsonc`, so nothing needs filling in on the build page.
 
-### Turn on sign-ups
+### The database
 
-1. In the Cloudflare dashboard, open **Storage & Databases**, then **D1**, and create a database called `hands-on`.
-2. Copy its ID and add this to `wrangler.jsonc`, then push:
+Sign-ups go into the D1 database named in `wrangler.jsonc`. To use another one, change its `database_id` and push.
 
-       "d1_databases": [{ "binding": "DB", "database_name": "hands-on", "database_id": "PASTE-ID-HERE" }]
-
-The sign-up table is created by itself the first time it is needed. Until the database is added, the form says sign-ups are not open yet.
+The sign-up table is created by itself the first time it is needed.
 
 The ID is not a secret. Never commit API tokens: this repo is public.
 

@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler pages dev --d1 DB=hands-on",
+    "dev": "wrangler pages dev",
     "signups": "wrangler d1 execute hands-on --remote --command \"SELECT id AS number, name, phone, email, dept, level, track, hours, build, before, link, post, device, why, news, created_at FROM members ORDER BY id\"",
     "test": "node --test"
   },
